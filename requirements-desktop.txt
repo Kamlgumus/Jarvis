@@ -1,0 +1,7 @@
+-r requirements.txt
+pywebview>=4.4
+keyboard>=0.13
+sounddevice>=0.4
+psutil>=5.9
+Pillow>=10.0
+pyinstaller>=6.3

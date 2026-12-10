@@ -1,0 +1,2 @@
+# Yerel ses tanima (mikrofon -> metin). Zayif bilgisayarlarda 'tiny' model yeterlidir.
+faster-whisper>=1.0

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#03080f" />
+<title>J.A.R.V.I.S</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="grain"></div>
+<div class="scan"></div>
+
+<!-- ============================ BOOT ============================ -->
+<div id="boot" class="boot">
+  <div class="boot-inner">
+    <div class="boot-logo">
+      <span>J</span><span>A</span><span>R</span><span>V</span><span>I</span><span>S</span>
+    </div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <pre id="bootLog" class="boot-log"></pre>
+    <div class="boot-hint">DEVAM ETMEK ICIN TIKLA</div>
+  </div>
+</div>
+
+<!-- ============================ HEADER ============================ -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+        <circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="30 14"/>
+        <circle cx="24" cy="24" r="5" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>J.A.R.V.I.S</h1>
+      <span id="brandSub">sistem baslatiliyor...</span>
+    </div>
+  </div>
+
+  <div class="chips">
+    <div class="chip"><i class="dot"></i><b id="chipBrain">BEYIN</b><span id="chipModel">-</span></div>
+    <div class="chip"><i class="dot amber"></i><b id="chipVoice">SES</b><span id="chipVoiceName">-</span></div>
+    <div class="chip"><i class="dot green"></i><b>NET</b><span id="chipNet">-</span></div>
+  </div>
+
+  <div class="tools">
+    <button class="tbtn" id="btnSettings" title="Ayarlar">⚙</button>
+    <button class="tbtn" id="btnVoice" title="Ses Atölyesi">◉</button>
+    <button class="tbtn" id="btnLink" title="Baglanti">⇄</button>
+    <button class="tbtn danger" id="btnClear" title="Sohbeti temizle">✕</button>
+  </div>
+</header>
+
+<!-- ============================ MAIN ============================ -->
+<main class="grid">
+  <section class="panel chat-panel">
+    <div class="panel-head">
+      <span class="panel-title">KOMUT AKIŞI</span>
+      <span class="panel-note" id="chatCount">0 mesaj</span>
+    </div>
+    <div id="chat" class="chat"></div>
+    <div class="panel-foot">
+      <button class="ghost" data-quick="Sisteminin durumunu raporla">Durum raporu</button>
+      <button class="ghost" data-quick="Bugunun hava durumunu soyle">Hava durumu</button>
+      <button class="ghost" data-quick="Güncel haberleri özetle">Haberler</button>
+      <button class="ghost" data-quick="Ekran görüntüsü al ve bana ne göründüğünü anlat">Ekran</button>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="reactor-wrap" id="reactorWrap">
+      <div class="halo"></div>
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7ff6ff"/><stop offset="100%" stop-color="#0a6f9c"/>
+          </linearGradient>
+          <radialGradient id="core" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="35%" stop-color="#8ff4ff"/>
+            <stop offset="70%" stop-color="#1ba7d8" stop-opacity=".85"/>
+            <stop offset="100%" stop-color="#041a2c" stop-opacity="0"/>
+          </radGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle class="ring r1" cx="200" cy="200" r="178" fill="none" stroke="url(#g1)" stroke-width="1.2" stroke-dasharray="4 10"/>
+        <circle class="ring r2" cx="200" cy="200" r="158" fill="none" stroke="#35e6ff" stroke-width="2" stroke-dasharray="120 60" opacity=".9" filter="url(#glow)"/>
+        <circle class="ring r3" cx="200" cy="200" r="136" fill="none" stroke="#0e7d99" stroke-width="6" stroke-dasharray="2 16"/>
+        <circle class="ring r4" cx="200" cy="200" r="112" fill="none" stroke="#35e6ff" stroke-width="1" stroke-dasharray="60 30 10 30" opacity=".7"/>
+        <circle class="ring r5" cx="200" cy="200" r="88" fill="none" stroke="#ffb300" stroke-width="1.4" stroke-dasharray="26 40" opacity=".75"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(53,230,255,.14)" stroke-width="26"/>
+        <circle class="ring r6" cx="200" cy="200" r="192" fill="none" stroke="#35e6ff" stroke-width="3" stroke-dasharray="2 20" opacity=".55"/>
+      </svg>
+      <div class="core-orb" id="coreOrb">
+        <div class="core-inner"></div>
+        <div class="core-wave" id="coreWave"></div>
+      </div>
+
+    </div>
+    <div class="stage-status" id="stageStatus">HAZIR</div>
+    <div class="stage-sub" id="stageSub">Mikrofon icin once bir API anahtari ekle</div>
+  </section>
+
+  <section class="panel side-panel">
+    <div class="panel-head">
+      <span class="panel-title">SISTEM</span>
+      <span class="panel-note" id="clock">--:--</span>
+    </div>
+    <div class="telemetry" id="telemetry">
+      <div class="tele-row"><span>ISLETIM</span><b id="tOs">-</b></div>
+      <div class="tele-row"><span>CPU</span><b id="tCpu">-</b></div>
+      <div class="tele-row"><span>RAM</span><b id="tRam">-</b></div>
+      <div class="tele-row"><span>BATARYA</span><b id="tBat">-</b></div>
+      <div class="tele-row"><span>ARACLAR</span><b id="tTools">-</b></div>
+    </div>
+    <div class="meter"><i id="meterCore"></i></div>
+    <div class="panel-head second"><span class="panel-title">HIZLI KOMUTLAR</span></div>
+    <div class="quick">
+      <button data-act="open_app" data-arg="chrome">CHROME</button>
+      <button data-act="open_app" data-arg="notepad">NOT DEFTERI</button>
+      <button data-act="screenshot">EKRAN</button>
+      <button data-act="system_info">BILGI</button>
+      <button data-act="volume" data-arg="up">SES+</button>
+      <button data-act="volume" data-arg="mute">SESSIZ</button>
+    </div>
+    <div class="panel-head second"><span class="panel-title">SON ISLEMLER</span></div>
+    <div class="mini-log" id="miniLog"><div class="mini-empty">Henuz islem yok</div></div>
+  </section>
+</main>
+
+<!-- ============================ DOCK ============================ -->
+<footer class="dock">
+  <button id="btnMic" class="mic" title="Mikrofon (Alt+Space)">
+    <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M18 11a6 6 0 0 1-12 0M12 17v4M8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="input-wrap">
+    <input id="text" type="text" autocomplete="off" placeholder="Bir sey yaz ya da konus, Patron..." />
+    <div class="level"><i id="levelBar"></i></div>
+  </div>
+  <button id="btnRun" class="run">ÇALIŞTIR</button>
+</footer>
+
+<!-- ============================ MODALS ============================ -->
+<div class="modal" id="mSettings">
+  <div class="modal-box">
+    <div class="modal-head"><h2>AYARLAR</h2><button class="x" data-close>✕</button></div>
+    <div class="modal-body">
+      <label class="field">
+        <span>Yapay zeka motoru</span>
+        <select id="setProvider"></select>
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <select id="setModel"></select>
+      </label>
+      <div id="keyBox" class="keybox"></div>
+      <div class="btn-row">
+        <button class="ghost" id="btnTestBrain">Beyni Test Et</button>
+        <button class="ghost" id="btnFetchModels">Modelleri Yenile</button>
+        <button class="primary" id="btnSaveSettings">Kaydet</button>
+      </div>
+      <div class="note">Ucretsiz anahtarlar: Gemini (Google AI Studio), OpenRouter, Groq. Anahtarlar sadece bilgisayarinda kalir.</div>
+      <div class="linkrow">
+        <label class="switch"><input type="checkbox" id="setLan" /><i></i><span>Telefon baglantisi (LAN)</span></label>
+        <label class="field inline"><span>Baglanti kodu</span><input type="text" id="setToken" placeholder="bos = kapali" /></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="mVoice">
+  <div class="modal-box">
+    <div class="modal-head"><h2>SES ATÖLYESI</h2><button class="x" data-close>✕</button></div>
+    <div class="modal-body">
+      <div class="note">Bu ayarlar sesi tamamen degistirir: kimseye benzemeyen, sadece Jarvisa ait bir ses.</div>
+      <label class="field inline"><span>Profil adi</span><input type="text" id="vName" value="jarvis-forge" /></label>
+      <div class="slider"><span>PIT (ton) <b id="vPitchVal">-1.5</b></span><input type="range" id="vPitch" min="-8" max="8" step="0.5" value="-1.5" /></div>
+      <div class="slider"><span>HIZ <b id="vSpeedVal">1.00</b></span><input type="range" id="vSpeed" min="0.6" max="1.6" step="0.05" value="1" /></div>
+      <div class="slider"><span>METALIK <b id="vMetalVal">0.35</b></span><input type="range" id="vMetal" min="0" max="1" step="0.05" value="0.35" /></div>
+      <div class="slider"><span>ROBOTIK <b id="vRobotVal">0.25</b></span><input type="range" id="vRobot" min="0" max="1" step="0.05" value="0.25" /></div>
+      <div class="slider"><span>SICAKLIK <b id="vWarmVal">0.55</b></span><input type="range" id="vWarm" min="0" max="1" step="0.05" value="0.55" /></div>
+      <div class="slider"><span>PARLAKLIK <b id="vBrightVal">0.50</b></span><input type="range" id="vBright" min="0" max="1" step="0.05" value="0.5" /></div>
+      <label class="field inline"><span>Temel ses (Edge TTS)</span>
+        <select id="vEdge"></select>
+      </label>
+      <div class="btn-row">
+        <button class="ghost" id="btnVoiceTest">Sesi Dene</button>
+        <button class="primary" id="btnVoiceSave">Kaydet</button>
+      </div>
+      <div class="note" id="voiceStatus">-</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="mLink">
+  <div class="modal-box">
+    <div class="modal-head"><h2>TELEFON BAGLANTISI</h2><button class="x" data-close>✕</button></div>
+    <div class="modal-body">
+      <div class="note">Telefonundaki JARVIS uygulamasi, ayni Wi-Fi'da bu bilgisayara baglanip onun adina komut gonderebilir.</div>
+      <label class="field inline"><span>Calisma modu</span>
+        <select id="linkMode">
+          <option value="auto">Otomatik (onerilen)</option>
+          <option value="local">Bilgisayar (yerel sunucu)</option>
+          <option value="cloud">Bulut (kendi API anahtarim)</option>
+          <option value="link">Bilgisayara baglan (Wi-Fi)</option>
+        </select>
+      </label>
+      <label class="field inline"><span>Bilgisayar adresi</span><input type="text" id="linkUrl" placeholder="http://192.168.1.20:8765" /></label>
+      <label class="field inline"><span>Baglanti kodu (opsiyonel)</span><input type="text" id="linkToken" placeholder="bilgisayar Ayarlar ile ayni" /></label>
+      <div class="linkbox" id="linkInfo">-</div>
+      <div class="btn-row">
+        <button class="ghost" id="btnCopyLink">Adresi Kopyala</button>
+        <button class="primary" id="btnSaveLink">Kaydet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="player"></audio>
+<script src="brain.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
