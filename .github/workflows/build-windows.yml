@@ -1,0 +1,40 @@
+name: Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+    branches: [main]
+
+jobs:
+  build:
+    name: Jarvis.exe derle
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Bagimliliklari kur
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-desktop.txt
+
+      - name: PyInstaller ile derle
+        shell: pwsh
+        run: python -m PyInstaller --noconfirm --clean desktop/jarvis.spec
+
+      - name: Arsivle
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/Jarvis.exe -DestinationPath dist/Jarvis-Windows.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jarvis-Windows
+          path: |
+            dist/Jarvis.exe
+            dist/Jarvis-Windows.zip
