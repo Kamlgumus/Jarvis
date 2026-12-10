@@ -60,6 +60,8 @@ jobs:
             printf 'storeFile=jarvis-release.keystore\nstorePassword=jarvis2026\nkeyAlias=jarvis\nkeyPassword=jarvis2026\n' > keystore.properties
             echo "Gecici imza anahtari uretildi - bu dosyayi sakla."
           fi
+          cp keystore.properties app/keystore.properties
+          cp app/jarvis-release.keystore app/debug.keystore
 
       - name: Debug APK derle
         working-directory: android
